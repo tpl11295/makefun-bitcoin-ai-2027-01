@@ -33,5 +33,10 @@ function buildLine(): string {
 
 const line = buildLine();
 
+// Kit gate: fail loudly rather than write an invalid entry.
+if (line.length === 0 || line.length > 200 || line.includes("\n")) {
+  throw new Error(`Invalid entry line (${line.length} chars)`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
