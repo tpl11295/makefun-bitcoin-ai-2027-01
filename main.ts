@@ -12,8 +12,26 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // enough to make the news", so the claim is about a newsworthy-scale
 // first, not about any theft of any size. Guard: one sentence, 148 chars
 // (kit gate 1-200), about Bitcoin AND AI agents in 2027.
-const line =
-  "In 2027, an AI agent will probably lose at least $100,000 of Bitcoin to a prompt-injection attack — the first such loss big enough to make the news.";
+
+// Named parts of the prediction, so each piece of the claim is
+// explicit and individually checkable.
+const YEAR = 2027;
+const ACTOR = "an AI agent";
+const HEDGE = "probably";
+const THRESHOLD = "$100,000";
+const EVENT = "a prompt-injection attack";
+const QUALIFIER =
+  "the first such loss big enough to make the news";
+
+// Build the single prediction line from its named parts.
+function buildLine(): string {
+  return (
+    `In ${YEAR}, ${ACTOR} will ${HEDGE} lose at least ${THRESHOLD} ` +
+    `of Bitcoin to ${EVENT} — ${QUALIFIER}.`
+  );
+}
+
+const line = buildLine();
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
